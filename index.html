@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Informe estratégico de branding para RED SANMATEÍNA, Nuestra Comunidad.">
+<title>RED SANMATEÍNA | Informe estratégico de marca</title>
+<style>
+:root{
+  --bg:#07111f;--bg2:#0b192b;--panel:#10233a;--panel2:#132b45;
+  --ink:#eef5fb;--muted:#a9bbce;--line:rgba(177,205,230,.16);
+  --cyan:#58d7e8;--cyan2:#9cecf3;--gold:#d7b66b;--magenta:#d875a8;
+  --green:#8bd5b0;--shadow:0 18px 50px rgba(0,0,0,.24);--radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 12% 0%,#15304b 0,transparent 38%),radial-gradient(ellipse at 90% 12%,#20223d 0,transparent 30%),var(--bg);color:var(--ink);font:15px/1.65 Inter,Roboto,"Segoe UI",Arial,sans-serif}
+a{color:var(--cyan2);text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit}
+.container{width:min(1200px,calc(100% - 36px));margin:auto}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(7,17,31,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.topinner{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.08em}
+.brandmark{width:40px;height:40px;border:1px solid rgba(88,215,232,.55);border-radius:13px;display:grid;place-items:center;color:var(--cyan);font-weight:900;background:linear-gradient(145deg,rgba(88,215,232,.16),rgba(215,182,107,.08))}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.18em;font-weight:600}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+nav a{font-size:12px;color:var(--muted);padding:7px 10px;border-radius:9px}
+nav a:hover{background:rgba(88,215,232,.1);color:var(--ink);text-decoration:none}
+.hero{padding:64px 0 34px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+h1{font-size:clamp(42px,7vw,78px);line-height:.98;letter-spacing:-.055em;margin:14px 0 8px}
+h1 span{color:var(--cyan)}
+.subtitle{font-size:clamp(18px,2.3vw,25px);color:#d5e3ef;margin:0 0 18px;font-weight:500}
+.lead{color:var(--muted);font-size:16px;max-width:700px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:11px;padding:10px 14px;cursor:pointer}
+.btn.primary{background:var(--cyan);color:#05202b;border-color:var(--cyan);font-weight:800}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.hero-art{min-height:310px;display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,rgba(19,43,69,.92),rgba(8,23,39,.9));box-shadow:var(--shadow)}
+.network{width:min(100%,420px);height:auto}
+.hero-note{position:absolute;bottom:16px;left:18px;right:18px;text-align:center;color:var(--muted);font-size:11px;letter-spacing:.08em}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px auto 42px}
+.kpi{padding:17px;border:1px solid var(--line);border-radius:16px;background:rgba(16,35,58,.72)}
+.kpi strong{display:block;color:var(--cyan);font-size:23px;line-height:1.2}
+.kpi span{font-size:12px;color:var(--muted)}
+.section{padding:26px 0 10px;scroll-margin-top:82px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 16px}
+h2{font-size:clamp(25px,3.2vw,36px);letter-spacing:-.03em;margin:0}
+.section-head p{margin:0;color:var(--muted);max-width:620px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.card{grid-column:span 12;background:linear-gradient(145deg,rgba(16,35,58,.94),rgba(11,25,43,.94));border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);position:relative;isolation:isolate}
+.card:before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--angle,0deg),transparent 0 65%,rgba(88,215,232,.9) 76%,rgba(215,117,168,.8) 85%,transparent 96%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .25s;z-index:-1}
+.card:hover:before,.card:focus-within:before{opacity:1;animation:spin 5s linear infinite}
+@keyframes spin{to{--angle:360deg}}
+.card h3{margin:0 0 8px;font-size:19px}
+.card p{color:var(--muted);margin:8px 0}
+.span6{grid-column:span 6}.span4{grid-column:span 4}.span8{grid-column:span 8}
+.tag{display:inline-flex;padding:4px 9px;border:1px solid rgba(88,215,232,.28);border-radius:999px;color:var(--cyan2);font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:800}
+.callout{border-left:3px solid var(--gold);padding:12px 16px;background:rgba(215,182,107,.08);border-radius:0 12px 12px 0;color:#f2e6c9;margin:14px 0}
+.muted{color:var(--muted)}
+.bigquote{font-size:clamp(21px,3vw,31px);line-height:1.35;font-weight:650;letter-spacing:-.025em}
+.gold{color:var(--gold)}.cyan{color:var(--cyan)}
+ul.clean{padding-left:19px;color:var(--muted)}ul.clean li{margin:7px 0}
+.pillrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pill{padding:6px 10px;border-radius:999px;background:rgba(88,215,232,.09);border:1px solid rgba(88,215,232,.18);font-size:12px;color:#d8f8fb}
+.accordion{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:10px 0;background:rgba(5,15,27,.25)}
+.acc-btn{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;background:transparent;border:0;color:var(--ink);padding:14px 16px;cursor:pointer;font-weight:750}
+.acc-btn span:last-child{color:var(--cyan);font-size:20px;transition:transform .2s}
+.acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.acc-panel>div{overflow:hidden}
+.accordion.open .acc-panel{grid-template-rows:1fr}
+.accordion.open .acc-btn span:last-child{transform:rotate(45deg)}
+.acc-content{padding:0 16px 16px;color:var(--muted)}
+.acc-content p{margin:4px 0 10px}
+.namegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.name{border:1px solid var(--line);background:rgba(7,17,31,.42);border-radius:14px;padding:15px}
+.name b{font-size:17px;color:var(--cyan2)}
+.name code{display:block;color:var(--gold);font-size:13px;margin:4px 0 8px}
+.name small{color:var(--muted)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--cyan2);background:rgba(88,215,232,.07);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+td{color:var(--muted)}td:first-child{color:var(--ink);font-weight:700}
+.visual-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.visual{padding:15px;border:1px solid var(--line);border-radius:15px;background:rgba(7,17,31,.38)}
+.swatches{display:flex;gap:7px;margin:12px 0}
+.swatch{height:28px;flex:1;border-radius:7px;border:1px solid rgba(255,255,255,.12)}
+.manifesto{background:linear-gradient(135deg,rgba(19,43,69,.95),rgba(17,29,49,.95));border:1px solid rgba(215,182,107,.3);border-radius:22px;padding:clamp(20px,4vw,36px)}
+.manifesto h3{font-size:25px;margin:0 0 4px}
+.manifesto .sub{color:var(--gold);letter-spacing:.13em;text-transform:uppercase;font-size:11px;font-weight:800}
+.manifesto p{color:#d3e0ec;max-width:900px}
+.networkmap{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;position:relative}
+.netitem{border:1px solid rgba(88,215,232,.24);background:rgba(88,215,232,.06);border-radius:13px;padding:13px}
+.netitem b{display:block;color:var(--cyan2)}
+.netitem small{color:var(--muted)}
+.center-node{grid-column:1/-1;text-align:center;border:1px solid rgba(215,182,107,.5);background:rgba(215,182,107,.09);padding:17px;border-radius:14px}
+.checklist label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;color:var(--muted);border-bottom:1px solid var(--line)}
+.checklist input{accent-color:var(--cyan);margin-top:5px}
+.footer{margin-top:54px;padding:26px 0 36px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.footer strong{color:var(--ink)}
+.toplink{float:right}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.hero-art{min-height:260px}.kpis{grid-template-columns:repeat(2,1fr)}.span6,.span4,.span8{grid-column:span 12}.visual-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.container{width:min(100% - 24px,1200px)}.topinner{align-items:flex-start;flex-direction:column}.topbar{position:relative}nav{justify-content:flex-start}.hero{padding:42px 0 20px}.kpis{gap:8px}.kpi{padding:13px}.kpi strong{font-size:19px}.namegrid{grid-template-columns:1fr}.networkmap{grid-template-columns:1fr}.center-node{grid-column:auto}.section-head{display:block}.section-head p{margin-top:7px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#172536}.topbar,nav,.hero-actions,.toplink{display:none!important}.card,.manifesto,.kpi,.visual,.name{box-shadow:none;background:#fff;color:#172536;border:1px solid #ccd5df;break-inside:avoid}.card p,.muted,td,.acc-content,.name small,.footer{color:#45566a}.hero{padding:20px 0}.hero-art{background:#f3f7fa}.section{break-inside:avoid}a{color:#155d76}}
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+ <div class="container topinner">
+  <div class="brand"><div class="brandmark">SM</div><div>RED SANMATEÍNA<small>NUESTRA COMUNIDAD</small></div></div>
+  <nav aria-label="Navegación principal">
+   <a href="#estrategia">Estrategia</a><a href="#nombre">Nombre</a><a href="#identidad">Identidad visual</a><a href="#valores">Valores</a><a href="#manifiesto">Manifiesto</a><a href="#ecosistema">Ecosistema</a><a href="#implementacion">Implementación</a>
+  </nav>
+ </div>
+</header>
+<main class="container">
+<section class="hero">
+ <div>
+  <div class="eyebrow">Informe estratégico de branding · Noviembre 2026</div>
+  <h1>RED <span>SANMATEÍNA</span></h1>
+  <p class="subtitle">Nuestra comunidad</p>
+  <p class="lead">Una identidad contemporánea para conectar a los exalumnos del Colegio San Mateo de Osorno en Chile y el mundo, mantener vivo el legado ignaciano y convertir la pertenencia en vínculos, colaboración y cuidado mutuo.</p>
+  <div class="hero-actions">
+   <button type="button" class="btn primary" id="printBtn">Imprimir / Guardar PDF</button>
+   <button type="button" class="btn" id="expandBtn">Expandir secciones</button>
+   <button type="button" class="btn" id="collapseBtn">Contraer secciones</button>
+  </div>
+ </div>
+ <div class="hero-art">
+  <svg class="network" viewBox="0 0 440 340" role="img" aria-label="Ilustración conceptual de una red de nodos conectados">
+   <defs><radialGradient id="g"><stop stop-color="#58d7e8" stop-opacity=".35"/><stop offset="1" stop-color="#58d7e8" stop-opacity="0"/></radialGradient></defs>
+   <circle cx="220" cy="166" r="145" fill="url(#g)"/>
+   <g stroke="#58d7e8" stroke-opacity=".62" stroke-width="1.6" fill="none">
+    <path d="M220 166L220 45 323 80 365 170 310 275 220 300 112 265 70 170 112 80Z"/>
+    <path d="M220 166L112 80M220 166L323 80M220 166L365 170M220 166L310 275M220 166L220 300M220 166L112 265M220 166L70 170"/>
+    <path d="M112 80L365 170L112 265L323 80L70 170L310 275L112 80"/>
+    <path d="M220 45L310 275M323 80L112 265M70 170L310 275M112 80L220 300"/>
+   </g>
+   <g fill="#d7b66b" stroke="#07111f" stroke-width="3">
+    <circle cx="220" cy="166" r="25"/><circle cx="220" cy="45" r="7"/><circle cx="323" cy="80" r="7"/><circle cx="365" cy="170" r="7"/><circle cx="310" cy="275" r="7"/><circle cx="220" cy="300" r="7"/><circle cx="112" cy="265" r="7"/><circle cx="70" cy="170" r="7"/><circle cx="112" cy="80" r="7"/>
+   </g>
+   <text x="220" y="172" text-anchor="middle" fill="#07111f" font-size="16" font-weight="900">SM</text>
+   <g fill="#d9eaf5" font-size="10" letter-spacing="1.6"><text x="220" y="23" text-anchor="middle">LEGADO</text><text x="385" y="174">VÍNCULO</text><text x="220" y="329" text-anchor="middle">SERVICIO</text><text x="12" y="174">COMUNIDAD</text></g>
+  </svg>
+  <div class="hero-note">ILUSTRACIÓN CONCEPTUAL · CADA NODO REPRESENTA UNA PERSONA</div>
+ </div>
+</section>
+<div class="kpis">
+ <div class="kpi"><strong>1</strong><span>Identidad compartida</span></div>
+ <div class="kpi"><strong>∞</strong><span>Conexiones posibles</span></div>
+ <div class="kpi"><strong>1959</strong><span>Hito de llegada de los primeros jesuitas de Maryland a Osorno</span></div>
+ <div class="kpi"><strong>1 propósito</strong><span>Aprender, servir y cuidarnos</span></div>
+</div>
+
+<section class="section" id="estrategia">
+ <div class="section-head"><div><div class="eyebrow">01 · Fundamento</div><h2>La idea estratégica</h2></div><p>La marca no debe limitarse a identificar una organización: debe expresar una manera de relacionarnos y mantenernos presentes.</p></div>
+ <div class="grid">
+  <article class="card span8">
+   <span class="tag">Idea central</span>
+   <p class="bigquote">No somos solamente quienes estudiaron en el San Mateo. <span class="cyan">Somos quienes recibimos una historia y tenemos la responsabilidad de mantenerla viva.</span></p>
+   <p>RED SANMATEÍNA se plantea como una comunidad de exalumnos conectada por una historia compartida, sostenida por valores ignacianos y proyectada hacia el futuro. La pertenencia no termina al egresar: se transforma en vínculos, colaboración, memoria, oportunidades y servicio.</p>
+  </article>
+  <article class="card span4">
+   <span class="tag">Posicionamiento</span>
+   <h3>Una red que nos une y nos cuida</h3>
+   <p>Una comunidad abierta a sus generaciones, distribuida geográficamente, flexible ante los cambios y comprometida con el bienestar de sus integrantes y de la sociedad.</p>
+   <div class="callout">La fortaleza de la red nace de la calidad de sus vínculos, no del tamaño de una estructura.</div>
+  </article>
+  <article class="card span6">
+   <h3>Propósito</h3><p>Mantener vivo el legado sanmateíno mediante una comunidad conectada, solidaria, participativa e intergeneracional.</p>
+  </article>
+  <article class="card span6">
+   <h3>Visión</h3><p>Ser una red de exalumnos reconocida por su identidad ignaciana, su capacidad de colaboración y su compromiso con las personas y la sociedad, conectando a sus integrantes en Chile y el mundo.</p>
+  </article>
+  <article class="card span6">
+   <h3>Promesa comunitaria</h3><p>Siempre tendremos un lugar donde encontrarnos, aportar, aprender y recibir apoyo.</p>
+  </article>
+  <article class="card span6">
+   <h3>Personalidad de marca</h3><p>Humana, confiable, moderna, fraterna, flexible, colaborativa, orgullosa de sus raíces y abierta al futuro.</p>
+  </article>
+ </div>
+</section>
+
+<section class="section" id="nombre">
+ <div class="section-head"><div><div class="eyebrow">02 · Naming</div><h2>Nombre, descriptor y dominio</h2></div><p>El nombre principal aporta identidad; el descriptor explica la naturaleza comunitaria; el dominio facilita el acceso digital.</p></div>
+ <div class="grid">
+  <article class="card span6">
+   <span class="tag">Marca propuesta</span>
+   <h3 style="font-size:32px;letter-spacing:.03em;color:var(--cyan)">RED SANMATEÍNA</h3>
+   <p style="font-size:19px;color:var(--gold);font-weight:700;letter-spacing:.14em">NUESTRA COMUNIDAD</p>
+   <p>«Red» comunica conexión, colaboración y alcance global. «Sanmateína» aporta pertenencia, identidad y origen compartido. «Nuestra Comunidad» transforma el nombre en una invitación colectiva.</p>
+  </article>
+  <article class="card span6">
+   <span class="tag">Dominio prioritario</span>
+   <h3 style="font-size:27px;color:var(--cyan)">redsanmateina.cl</h3>
+   <p>Es corto, pronunciable, fácil de dictar y coherente con el nombre. Se recomienda usar la versión sin tilde en la URL, como es habitual en dominios.</p>
+   <div class="callout">Disponibilidad del dominio, redes sociales y registro de marca: pendientes de comprobación formal. No se presume que estén libres.</div>
+   <button type="button" class="btn" id="copyDomainBtn">Copiar dominio</button>
+  </article>
+  <article class="card">
+   <h3>Arquitectura de marca recomendada</h3>
+   <div class="namegrid">
+    <div class="name"><b>RED SANMATEÍNA</b><small>Marca principal y nombre público de la comunidad.</small></div>
+    <div class="name"><b>NUESTRA COMUNIDAD</b><small>Descriptor permanente bajo el logotipo.</small></div>
+    <div class="name"><b>Centro de Exalumnos Colegio San Mateo</b><small>Identificación institucional y formal cuando corresponda.</small></div>
+    <div class="name"><b>Entramos para aprender y salimos para servir</b><small>Lema formativo que conecta la historia escolar con el servicio.</small></div>
+   </div>
+  </article>
+ </div>
+ <div class="accordion">
+  <button type="button" class="acc-btn" aria-expanded="false"><span>Alternativas de dominio y naming consideradas</span><span>＋</span></button>
+  <div class="acc-panel"><div><div class="acc-content">
+   <div class="namegrid">
+    <div class="name"><b>Somos San Mateo</b><code>somossanmateo.cl</code><small>Declaración de pertenencia y comunidad.</small></div>
+    <div class="name"><b>Legado SM</b><code>legadosm.cl</code><small>Herencia, memoria y continuidad institucional.</small></div>
+    <div class="name"><b>Magis San Mateo</b><code>magissanmateo.cl</code><small>Identidad ignaciana y búsqueda del mayor bien.</small></div>
+    <div class="name"><b>Origen SM</b><code>origensm.cl</code><small>Fundadores, raíces e historia compartida.</small></div>
+    <div class="name"><b>Memoria SM</b><code>memoriasm.cl</code><small>Archivo, testimonios y memoria viva.</small></div>
+    <div class="name"><b>Nexo SM</b><code>nexosm.cl</code><small>Conexión intergeneracional y colaboración.</small></div>
+    <div class="name"><b>Huella SM</b><code>huellasm.cl</code><small>Impacto que deja cada generación.</small></div>
+    <div class="name"><b>Raíces SM</b><code>raicessm.cl</code><small>Origen y tradición.</small></div>
+    <div class="name"><b>Herencia SM</b><code>herenciasm.cl</code><small>Valores recibidos y transmitidos.</small></div>
+    <div class="name"><b>1959 SM</b><code>1959sm.cl</code><small>Referencia a un hito de la historia jesuita en Osorno.</small></div>
+   </div>
+  </div></div></div>
+ </div>
+</section>
+
+<section class="section" id="metafora">
+ <div class="section-head"><div><div class="eyebrow">03 · Relato visual</div><h2>La metáfora de la red</h2></div><p>La trama o tela de conexiones inspira el símbolo, pero se interpreta de forma abstracta y contemporánea, evitando una representación literal de una telaraña.</p></div>
+ <div class="grid">
+  <article class="card span6">
+   <h3>La red como organismo comunitario</h3>
+   <ul class="clean">
+    <li><b class="cyan">Cada exalumno es un nodo:</b> una persona con historia, talentos y experiencias propias.</li>
+    <li><b class="cyan">Cada vínculo es una conexión:</b> confianza, amistad, colaboración y apoyo.</li>
+    <li><b class="cyan">Cada generación es una trama:</b> memoria y experiencia que se enlazan con otras generaciones.</li>
+    <li><b class="cyan">La red es flexible:</b> evoluciona con la tecnología, las personas y los nuevos tiempos.</li>
+    <li><b class="cyan">La red es resiliente:</b> sus vínculos permiten sostener y acompañar a sus integrantes.</li>
+   </ul>
+  </article>
+  <article class="card span6">
+   <h3>La sinergia: más que la suma de sus partes</h3>
+   <p>La palabra <b>sinergia</b> está bien utilizada para expresar que la colaboración produce valor adicional. La red puede compartir conocimientos, contactos, oportunidades y capacidades que ningún integrante lograría reunir por sí solo.</p>
+   <div class="callout">De conexiones individuales nace una capacidad colectiva: aprender, colaborar, acompañar y servir.</div>
+  </article>
+ </div>
+</section>
+
+<section class="section" id="identidad">
+ <div class="section-head"><div><div class="eyebrow">04 · Sistema visual</div><h2>Propuestas de identidad visual</h2></div><p>Una marca propia, vinculada al colegio por sus valores y su historia, pero no una copia del escudo institucional.</p></div>
+ <div class="visual-grid">
+  <article class="visual">
+   <span class="tag">Ruta A</span><h3>Patrimonio contemporáneo</h3>
+   <p>Tradición, historia y permanencia. Monograma SM geométrico, sello circular y una trama de conexiones.</p>
+   <div class="swatches"><i class="swatch" style="background:#0b1b32"></i><i class="swatch" style="background:#d7b66b"></i><i class="swatch" style="background:#f1eee5"></i><i class="swatch" style="background:#58d7e8"></i></div>
+   <small class="muted">Azul profundo · Dorado antiguo · Marfil · Acento turquesa</small>
+  </article>
+  <article class="visual">
+   <span class="tag">Ruta B</span><h3>Legado minimalista</h3>
+   <p>Elegancia y reconocimiento. Monograma SM entrelazado, nodos discretos y tipografía sans serif geométrica.</p>
+   <div class="swatches"><i class="swatch" style="background:#101b2b"></i><i class="swatch" style="background:#e9eef2"></i><i class="swatch" style="background:#8e9aa8"></i><i class="swatch" style="background:#58d7e8"></i></div>
+   <small class="muted">Azul noche · Blanco · Plata · Turquesa</small>
+  </article>
+  <article class="visual">
+   <span class="tag">Ruta C</span><h3>Memoria viva</h3>
+   <p>Generaciones, fotografías y relatos. Lenguaje editorial, líneas de tiempo y trama humana.</p>
+   <div class="swatches"><i class="swatch" style="background:#172b46"></i><i class="swatch" style="background:#74364b"></i><i class="swatch" style="background:#f0e8d9"></i><i class="swatch" style="background:#c8a76a"></i></div>
+   <small class="muted">Azul profundo · Burdeos · Marfil · Dorado suave</small>
+  </article>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <h3>Dirección de diseño recomendada</h3>
+  <p>Explorar una combinación de la Ruta A y la Ruta B: un símbolo circular de nodos y líneas entrelazadas, con una S sugerida en la estructura y un centro que represente la identidad sanmateína. La referencia ignaciana debe ser sutil y respetuosa, no una acumulación de símbolos.</p>
+  <div class="pillrow"><span class="pill">Símbolo abstracto de red</span><span class="pill">Monograma SM opcional</span><span class="pill">Tipografía moderna</span><span class="pill">Legible en favicon</span><span class="pill">Versión monocromática</span><span class="pill">Adaptable a bordado</span></div>
+ </div>
+</section>
+
+<section class="section" id="valores">
+ <div class="section-head"><div><div class="eyebrow">05 · ADN comunitario</div><h2>Valores que sostienen la red</h2></div><p>Los valores se expresan en conductas y prácticas concretas, no solamente en declaraciones.</p></div>
+ <div class="grid">
+  <article class="card span4"><h3>Identidad</h3><p>Reconocer nuestras raíces, historia y formación sanmateína.</p></article>
+  <article class="card span4"><h3>Pertenencia</h3><p>Sentir que siempre existe un lugar para encontrarnos y participar.</p></article>
+  <article class="card span4"><h3>Magis</h3><p>Buscar el mayor bien posible, crecer y poner capacidades al servicio.</p></article>
+  <article class="card span4"><h3>Servicio</h3><p>Transformar la formación en contribución concreta a los demás.</p></article>
+  <article class="card span4"><h3>Solidaridad</h3><p>Acompañarnos, apoyarnos y cuidarnos mutuamente.</p></article>
+  <article class="card span4"><h3>Humildad</h3><p>Compartir sin protagonismos y reconocer el aporte de cada persona.</p></article>
+  <article class="card span4"><h3>Sabiduría</h3><p>Aprender de la experiencia de todas las generaciones.</p></article>
+  <article class="card span4"><h3>Fraternidad</h3><p>Construir relaciones respetuosas, cercanas y confiables.</p></article>
+  <article class="card span4"><h3>Innovación</h3><p>Adaptarnos a nuevos tiempos, herramientas y formas de participar.</p></article>
+  <article class="card span12"><h3>Transparencia y responsabilidad</h3><p>Actuar con confianza, claridad en las decisiones, buen gobierno y cuidado de la información de la comunidad.</p></article>
+ </div>
+ <div class="callout">El cuidado mutuo debe convertirse en una práctica: escuchar, orientar, conectar, acompañar y activar apoyos responsables cuando un integrante lo necesite.</div>
+</section>
+
+<section class="section" id="manifiesto">
+ <div class="section-head"><div><div class="eyebrow">06 · Voz de marca</div><h2>Manifiesto de RED SANMATEÍNA</h2></div><p>Texto base para la web institucional, presentaciones, ceremonias y comunicación de lanzamiento.</p></div>
+ <div class="manifesto">
+  <h3>RED SANMATEÍNA</h3><div class="sub">Nuestra comunidad</div>
+  <p class="bigquote">Nos une una historia. Nos sostiene un espíritu. Nos proyecta un propósito.</p>
+  <p>Nacimos de una misma formación, compartimos una identidad y llevamos con nosotros el legado de generaciones que construyeron el Colegio San Mateo.</p>
+  <p>Hoy queremos ir más allá de los recuerdos y de nuestras promociones. Queremos encontrarnos, reconocernos y conectarnos, sin importar dónde estemos ni cuántos años hayan pasado desde que dejamos nuestras aulas.</p>
+  <p>Somos una red de personas, experiencias, conocimientos, talentos y voluntades. Una comunidad donde cada integrante importa, donde las generaciones se encuentran, donde podemos aprender unos de otros y donde el éxito de uno puede convertirse en una oportunidad para muchos.</p>
+  <p>Queremos construir vínculos sólidos, flexibles y permanentes; una red capaz de adaptarse a los nuevos tiempos, crecer con sus integrantes y mantenerse unida en torno a los valores que nos formaron.</p>
+  <p>Creemos en la humildad, la sabiduría, la disciplina, la fraternidad, la solidaridad y, sobre todo, en el servicio.</p>
+  <p>Porque pertenecer no significa solamente recordar dónde estudiamos. Significa estar presentes, acompañarnos, cuidarnos y contribuir a construir una sociedad mejor.</p>
+  <p class="bigquote gold">Entramos para aprender y salimos para servir.</p>
+  <p class="bigquote">Hoy seguimos aprendiendo. Hoy seguimos sirviendo.</p>
+  <p style="font-weight:800;color:#fff">Somos RED SANMATEÍNA. Somos nuestra comunidad.</p>
+ </div>
+</section>
+
+<section class="section" id="ecosistema">
+ <div class="section-head"><div><div class="eyebrow">07 · Modelo comunitario</div><h2>Un ecosistema de redes</h2></div><p>La marca puede organizar iniciativas y servicios bajo una misma identidad, sin fragmentar la comunidad.</p></div>
+ <div class="card">
+  <div class="center-node"><b style="font-size:19px;color:var(--gold)">RED SANMATEÍNA</b><br><span class="muted">Núcleo comunitario · Identidad · Pertenencia · Cuidado mutuo</span></div>
+  <div class="networkmap" style="margin-top:12px">
+   <div class="netitem"><b>Red profesional</b><small>Empleo, mentorías, emprendimiento, colaboración y transferencia de experiencia.</small></div>
+   <div class="netitem"><b>Red solidaria</b><small>Apoyo, acompañamiento, orientación y activación de redes de ayuda.</small></div>
+   <div class="netitem"><b>Red histórica</b><small>Memoria Viva, archivo fotográfico, testimonios, promociones y patrimonio.</small></div>
+   <div class="netitem"><b>Red cultural y deportiva</b><small>Encuentros, actividades, intereses compartidos y vida comunitaria.</small></div>
+   <div class="netitem" style="grid-column:1/-1"><b>Red de servicio ignaciano</b><small>Proyectos sociales, voluntariado, compromiso con Osorno y contribución a otras comunidades.</small></div>
+  </div>
+ </div>
+ <div class="grid" style="margin-top:14px">
+  <article class="card span6"><h3>De la conexión a la colaboración</h3><p>Facilitar que una persona encuentre a otra con experiencia, conocimiento o disposición para ayudar. La plataforma debe favorecer conexiones útiles y respetuosas.</p></article>
+  <article class="card span6"><h3>De la memoria al futuro</h3><p>Preservar fotografías, documentos y relatos, y convertir esa memoria en inspiración para nuevas iniciativas y vínculos entre generaciones.</p></article>
+ </div>
+</section>
+
+<section class="section" id="slogans">
+ <div class="section-head"><div><div class="eyebrow">08 · Mensajes</div><h2>Slogans y lenguaje de marca</h2></div><p>El lema histórico se conserva como patrimonio; los mensajes nuevos complementan la marca y explican su propuesta comunitaria.</p></div>
+ <div class="grid">
+  <article class="card span6"><span class="tag">Lema formativo</span><p class="bigquote gold">Entramos para aprender y salimos para servir.</p><p>Debe mantenerse como referencia central del legado educativo.</p></article>
+  <article class="card span6"><span class="tag">Línea institucional sugerida</span><p class="bigquote">Conectados por nuestra historia. Unidos por nuestro espíritu. Comprometidos con los demás.</p><p>Expresa origen, pertenencia y servicio en una secuencia clara.</p></article>
+  <article class="card span4"><h3>Conectados por nuestra historia.</h3><p>Énfasis en memoria y origen.</p></article>
+  <article class="card span4"><h3>Una historia que nos une.</h3><p>Énfasis en pertenencia.</p></article>
+  <article class="card span4"><h3>Una red que nos cuida.</h3><p>Énfasis en solidaridad y confianza.</p></article>
+ </div>
+</section>
+
+<section class="section" id="implementacion">
+ <div class="section-head"><div><div class="eyebrow">09 · Próximos pasos</div><h2>Plan de implementación</h2></div><p>Una ruta sugerida para convertir el concepto de marca en una identidad aprobada, protegida y utilizable.</p></div>
+ <div class="grid">
+  <article class="card span6">
+   <h3>Fase 1 · Validación institucional</h3>
+   <ul class="clean"><li>Presentar nombre, descriptor, propósito y manifiesto al comité.</li><li>Validar coherencia con estatutos y denominación formal.</li><li>Recoger observaciones de distintas generaciones.</li><li>Definir responsables y aprobación de la marca.</li></ul>
+  </article>
+  <article class="card span6">
+   <h3>Fase 2 · Diseño y protección</h3>
+   <ul class="clean"><li>Desarrollar tres rutas de logotipo y elegir una.</li><li>Definir paleta, tipografías, versiones y manual de uso.</li><li>Consultar dominio en NIC Chile.</li><li>Revisar similitudes y clases pertinentes en INAPI.</li><li>Evaluar reserva de usuarios en redes sociales.</li></ul>
+  </article>
+  <article class="card span6">
+   <h3>Fase 3 · Ecosistema digital</h3>
+   <ul class="clean"><li>Crear landing institucional y dominio.</li><li>Integrar el Gran Censo 2026 con criterios de privacidad y seguridad.</li><li>Crear directorio y perfiles con consentimiento.</li><li>Incorporar Memoria Viva y canales de contacto.</li><li>Diseñar mecanismos de participación y actualización.</li></ul>
+  </article>
+  <article class="card span6">
+   <h3>Fase 4 · Lanzamiento y activación</h3>
+   <ul class="clean"><li>Presentar la marca a la comunidad sanmateína.</li><li>Convocar a las promociones y referentes por generación.</li><li>Iniciar campañas de actualización de datos.</li><li>Activar mentorías, encuentros y proyectos de servicio.</li><li>Medir participación, conexiones y acciones comunitarias.</li></ul>
+  </article>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <h3>Lista de verificación para el comité</h3>
+  <div class="checklist">
+   <label><input type="checkbox"> Aprobar RED SANMATEÍNA como nombre de marca.</label>
+   <label><input type="checkbox"> Aprobar «NUESTRA COMUNIDAD» como descriptor.</label>
+   <label><input type="checkbox"> Validar el lema institucional y los mensajes complementarios.</label>
+   <label><input type="checkbox"> Seleccionar la ruta visual y solicitar propuestas de logotipo.</label>
+   <label><input type="checkbox"> Verificar dominio, redes sociales y disponibilidad marcaria.</label>
+   <label><input type="checkbox"> Definir responsable de identidad, comunicaciones y activos digitales.</label>
+   <label><input type="checkbox"> Aprobar políticas de privacidad, consentimiento y uso de datos del censo.</label>
+   <label><input type="checkbox"> Definir calendario de lanzamiento y participación por generaciones.</label>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="consideraciones">
+ <div class="section-head"><div><div class="eyebrow">10 · Gobernanza y cautelas</div><h2>Condiciones para que la red sea confiable</h2></div><p>Una comunidad que aspira a cuidarse debe diseñar sus prácticas con responsabilidad, claridad y respeto.</p></div>
+ <div class="grid">
+  <article class="card span6"><h3>Privacidad y confianza</h3><p>El directorio, el censo y las conexiones deben funcionar con consentimiento informado, finalidad clara, acceso limitado y mecanismos para corregir o retirar datos. No publicar información personal sin autorización.</p></article>
+  <article class="card span6"><h3>Cuidado responsable</h3><p>La red puede orientar y acompañar, pero no debe prometer asistencia profesional o de emergencia que no tenga capacidad de ofrecer. Definir responsables, protocolos y derivaciones cuando corresponda.</p></article>
+  <article class="card span6"><h3>Identidad y relación con el colegio</h3><p>La marca de la comunidad debe distinguirse de la marca oficial del establecimiento y respetar las autorizaciones de uso de nombre, escudo, fotografías y archivos.</p></article>
+  <article class="card span6"><h3>Historia documentada</h3><p>La referencia a 1959 debe presentarse como un hito histórico de la llegada de los primeros jesuitas de Maryland a Osorno, sin borrar etapas anteriores de la historia del colegio. Validar fechas y relatos con fuentes institucionales.</p></article>
+ </div>
+</section>
+
+<section class="section" id="cierre">
+ <div class="manifesto" style="text-align:center">
+  <div class="eyebrow">Síntesis ejecutiva</div>
+  <h2 style="margin:10px 0 16px">Una historia. Muchas generaciones. Una comunidad conectada.</h2>
+  <p class="bigquote">Una red es tan fuerte como los vínculos que construye, y una comunidad es tan grande como su capacidad de cuidar a quienes la integran.</p>
+  <p>RED SANMATEÍNA propone pasar de la memoria compartida a una comunidad activa: conectada en Chile y el mundo, orgullosa de sus raíces, abierta a los nuevos tiempos y comprometida con el servicio.</p>
+  <h3 style="color:var(--gold);margin-top:24px">RED SANMATEÍNA · NUESTRA COMUNIDAD</h3>
+  <p style="margin-bottom:0">Entramos para aprender y salimos para servir.</p>
+ </div>
+</section>
+<footer class="footer">
+ <strong>RED SANMATEÍNA · NUESTRA COMUNIDAD</strong>
+ <span class="toplink"><a href="#top">Volver arriba ↑</a></span>
+ <p>Informe estratégico de branding · Centro de Exalumnos Colegio San Mateo · Osorno, Chile · Noviembre 2026</p>
+ <p>Documento de trabajo para discusión y validación comunitaria. Los nombres, dominios y propuestas visuales son conceptuales; disponibilidad y registros pendientes de verificación.</p>
+</footer>
+</main>
+<script>
+(function () {
+  "use strict";
+
+  function setAccordionState(item, isOpen) {
+    item.classList.toggle("open", isOpen);
+    const button = item.querySelector(".acc-btn");
+    if (button) button.setAttribute("aria-expanded", String(isOpen));
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const printBtn = document.getElementById("printBtn");
+    const expandBtn = document.getElementById("expandBtn");
+    const collapseBtn = document.getElementById("collapseBtn");
+    const copyBtn = document.getElementById("copyDomainBtn");
+
+    if (printBtn) {
+      printBtn.addEventListener("click", function () {
+        window.print();
+      });
+    }
+
+    if (expandBtn) {
+      expandBtn.addEventListener("click", function () {
+        document.querySelectorAll(".accordion").forEach(function (item) {
+          setAccordionState(item, true);
+        });
+      });
+    }
+
+    if (collapseBtn) {
+      collapseBtn.addEventListener("click", function () {
+        document.querySelectorAll(".accordion").forEach(function (item) {
+          setAccordionState(item, false);
+        });
+      });
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async function () {
+        const value = "redsanmateina.cl";
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(value);
+          } else {
+            const field = document.createElement("textarea");
+            field.value = value;
+            field.setAttribute("readonly", "");
+            field.style.position = "fixed";
+            field.style.opacity = "0";
+            document.body.appendChild(field);
+            field.select();
+            const copied = document.execCommand("copy");
+            field.remove();
+            if (!copied) throw new Error("No se pudo copiar automáticamente");
+          }
+          copyBtn.textContent = "Dominio copiado ✓";
+          window.setTimeout(function () { copyBtn.textContent = "Copiar dominio"; }, 2200);
+        } catch (error) {
+          window.prompt("Copia este dominio:", value);
+        }
+      });
+    }
+
+    document.querySelectorAll(".acc-btn").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const item = button.closest(".accordion");
+        if (!item) return;
+        setAccordionState(item, !item.classList.contains("open"));
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
