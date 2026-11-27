@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Informe estratégico de branding para RED SANMATEÍNA, Nuestra Comunidad.">
+<meta name="theme-color" content="#07111f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <title>RED SANMATEÍNA | Informe estratégico de marca</title>
 <style>
 :root{
@@ -14,7 +16,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at 12% 0%,#15304b 0,transparent 38%),radial-gradient(ellipse at 90% 12%,#20223d 0,transparent 30%),var(--bg);color:var(--ink);font:15px/1.65 Inter,Roboto,"Segoe UI",Arial,sans-serif}
+body{margin:0;background:radial-gradient(ellipse at 12% 0%,#15304b 0,transparent 38%),radial-gradient(ellipse at 90% 12%,#20223d 0,transparent 30%),var(--bg);color:var(--ink);font:15px/1.65 Nunito,Roboto,"Segoe UI",Arial,sans-serif}
 a{color:var(--cyan2);text-decoration:none}a:hover{text-decoration:underline}
 button{font:inherit}
 .container{width:min(1200px,calc(100% - 36px));margin:auto}
@@ -49,9 +51,6 @@ h2{font-size:clamp(25px,3.2vw,36px);letter-spacing:-.03em;margin:0}
 .section-head p{margin:0;color:var(--muted);max-width:620px;font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
 .card{grid-column:span 12;background:linear-gradient(145deg,rgba(16,35,58,.94),rgba(11,25,43,.94));border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);position:relative;isolation:isolate}
-.card:before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--angle,0deg),transparent 0 65%,rgba(88,215,232,.9) 76%,rgba(215,117,168,.8) 85%,transparent 96%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .25s;z-index:-1}
-.card:hover:before,.card:focus-within:before{opacity:1;animation:spin 5s linear infinite}
-@keyframes spin{to{--angle:360deg}}
 .card h3{margin:0 0 8px;font-size:19px}
 .card p{color:var(--muted);margin:8px 0}
 .span6{grid-column:span 6}.span4{grid-column:span 4}.span8{grid-column:span 8}
@@ -101,19 +100,63 @@ td{color:var(--muted)}td:first-child{color:var(--ink);font-weight:700}
 .footer strong{color:var(--ink)}
 .toplink{float:right}
 @media(max-width:850px){.hero{grid-template-columns:1fr}.hero-art{min-height:260px}.kpis{grid-template-columns:repeat(2,1fr)}.span6,.span4,.span8{grid-column:span 12}.visual-grid{grid-template-columns:1fr}}
-@media(max-width:560px){.container{width:min(100% - 24px,1200px)}.topinner{align-items:flex-start;flex-direction:column}.topbar{position:relative}nav{justify-content:flex-start}.hero{padding:42px 0 20px}.kpis{gap:8px}.kpi{padding:13px}.kpi strong{font-size:19px}.namegrid{grid-template-columns:1fr}.networkmap{grid-template-columns:1fr}.center-node{grid-column:auto}.section-head{display:block}.section-head p{margin-top:7px}}
+@media(max-width:560px){.container{width:min(100% - 24px,1200px)}.hero{padding:42px 0 20px}.kpis{gap:8px}.kpi{padding:13px}.kpi strong{font-size:19px}.namegrid{grid-template-columns:1fr}.networkmap{grid-template-columns:1fr}.center-node{grid-column:auto}.section-head{display:block}.section-head p{margin-top:7px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 @media print{body{background:#fff;color:#172536}.topbar,nav,.hero-actions,.toplink{display:none!important}.card,.manifesto,.kpi,.visual,.name{box-shadow:none;background:#fff;color:#172536;border:1px solid #ccd5df;break-inside:avoid}.card p,.muted,td,.acc-content,.name small,.footer{color:#45566a}.hero{padding:20px 0}.hero-art{background:#f3f7fa}.section{break-inside:avoid}a{color:#155d76}}
+
+/* ===== Mejoras: navegación, tipografía y legibilidad ===== */
+:root{--serif:Nunito,"Varela Round",Roboto,"Segoe UI",sans-serif;--hh:61px;--cyan-deep:#0fa8c0;color-scheme:dark}
+html{scroll-padding-top:calc(var(--hh) + 12px)}
+body{font-size:16px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.brand{color:var(--ink)}.brand:hover{text-decoration:none}
+.now,.menu-btn,.scrim{display:none}
+.nav-n{display:none}
+nav a{font-size:13px;padding:8px 10px}
+nav a[aria-current=true]{background:rgba(88,215,232,.14);color:var(--ink)}
+.menu-btn{align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font-weight:700;cursor:pointer}
+.menu-btn i{display:block;width:16px;height:2px;border-radius:2px;background:currentColor;box-shadow:0 5px 0 currentColor,0 -5px 0 currentColor}
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--gold));transform:scaleX(var(--p,0));transform-origin:left}
+.section{padding:46px 0 6px;scroll-margin-top:calc(var(--hh) + 12px)}
+h1,h2,.bigquote,.manifesto h3{font-family:var(--serif);font-weight:800}.bigquote{font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(46px,8vw,88px);line-height:1;letter-spacing:-.025em;font-weight:900}
+h1,h1 span{color:var(--cyan-deep)}h1 span{display:block}
+h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.02em;line-height:1.15}
+.eyebrow{color:var(--gold);font-size:13px;letter-spacing:.03em;text-transform:none;font-weight:700}
+.card{background:var(--panel);box-shadow:none;border-radius:16px;transition:border-color .2s}
+.card:hover{border-color:rgba(88,215,232,.4)}
+.card p,.lead{max-width:68ch}
+.kpi strong{font-family:var(--serif);font-size:36px;font-weight:800;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px}
+.btn:hover{text-decoration:none}
+.checklist label{padding:14px 0;cursor:pointer}
+.checklist input{width:20px;height:20px;flex:none;margin-top:3px}
+@media(max-width:980px){
+ .now{display:block;flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:700;font-size:14px}
+ .menu-btn{display:inline-flex}
+ nav{display:none;position:absolute;left:0;right:0;top:100%;z-index:2;padding:12px;max-height:calc(100dvh - var(--hh));overflow:auto;background:#0b192b;border-bottom:1px solid var(--line);box-shadow:0 24px 50px rgba(0,0,0,.5);grid-template-columns:1fr 1fr;gap:8px}
+ .menu-open nav{display:grid}
+ nav a{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 12px;font-size:15px;color:var(--ink);border:1px solid var(--line);border-radius:12px}
+ .nav-n{display:inline;color:var(--gold);font-family:var(--serif);font-size:16px}
+ .scrim{position:absolute;left:0;right:0;top:100%;height:100dvh;background:rgba(3,8,15,.62)}
+ .menu-open .scrim{display:block}
+ .menu-open{overflow:hidden}
+}
+@media(max-width:680px){.brand-text{display:none}}
+@media(max-width:480px){nav{grid-template-columns:1fr}}
+@media print{.progress,.menu-btn,.scrim,.now{display:none!important}}
 </style>
 </head>
 <body id="top">
-<header class="topbar">
+<header class="topbar" id="topbar">
  <div class="container topinner">
-  <div class="brand"><div class="brandmark">SM</div><div>RED SANMATEÍNA<small>NUESTRA COMUNIDAD</small></div></div>
-  <nav aria-label="Navegación principal">
-   <a href="#estrategia">Estrategia</a><a href="#nombre">Nombre</a><a href="#identidad">Identidad visual</a><a href="#valores">Valores</a><a href="#manifiesto">Manifiesto</a><a href="#ecosistema">Ecosistema</a><a href="#implementacion">Implementación</a>
-  </nav>
+  <a class="brand" href="#top" aria-label="RED SANMATEÍNA, ir al inicio"><div class="brandmark">SM</div><div class="brand-text">RED SANMATEÍNA<small>NUESTRA COMUNIDAD</small></div></a>
+  <span class="now" id="now" aria-hidden="true">RED SANMATEÍNA</span>
+  <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav"><i></i><span>Índice</span></button>
+  <nav id="mainNav" aria-label="Navegación principal"><a href="#estrategia"><span class="nav-n">01</span>Estrategia</a><a href="#nombre"><span class="nav-n">02</span>Nombre</a><a href="#metafora"><span class="nav-n">03</span>Metáfora</a><a href="#identidad"><span class="nav-n">04</span>Identidad</a><a href="#valores"><span class="nav-n">05</span>Valores</a><a href="#manifiesto"><span class="nav-n">06</span>Manifiesto</a><a href="#ecosistema"><span class="nav-n">07</span>Ecosistema</a><a href="#slogans"><span class="nav-n">08</span>Mensajes</a><a href="#implementacion"><span class="nav-n">09</span>Plan</a><a href="#consideraciones"><span class="nav-n">10</span>Gobernanza</a></nav>
  </div>
+ <div class="scrim" id="scrim"></div>
+ <div class="progress" aria-hidden="true"></div>
 </header>
 <main class="container">
 <section class="hero">
@@ -123,9 +166,8 @@ td{color:var(--muted)}td:first-child{color:var(--ink);font-weight:700}
   <p class="subtitle">Nuestra comunidad</p>
   <p class="lead">Una identidad contemporánea para conectar a los exalumnos del Colegio San Mateo de Osorno en Chile y el mundo, mantener vivo el legado ignaciano y convertir la pertenencia en vínculos, colaboración y cuidado mutuo.</p>
   <div class="hero-actions">
-   <button type="button" class="btn primary" id="printBtn">Imprimir / Guardar PDF</button>
-   <button type="button" class="btn" id="expandBtn">Expandir secciones</button>
-   <button type="button" class="btn" id="collapseBtn">Contraer secciones</button>
+   <a class="btn primary" href="#estrategia">Leer el informe</a>
+   <button type="button" class="btn" id="printBtn">Guardar como PDF</button>
   </div>
  </div>
  <div class="hero-art">
@@ -148,10 +190,10 @@ td{color:var(--muted)}td:first-child{color:var(--ink);font-weight:700}
  </div>
 </section>
 <div class="kpis">
- <div class="kpi"><strong>1</strong><span>Identidad compartida</span></div>
- <div class="kpi"><strong>∞</strong><span>Conexiones posibles</span></div>
+ <div class="kpi"><strong>3</strong><span>Rutas de identidad visual</span></div>
+ <div class="kpi"><strong>5</strong><span>Redes dentro del ecosistema</span></div>
  <div class="kpi"><strong>1959</strong><span>Hito de llegada de los primeros jesuitas de Maryland a Osorno</span></div>
- <div class="kpi"><strong>1 propósito</strong><span>Aprender, servir y cuidarnos</span></div>
+ <div class="kpi"><strong>4</strong><span>Fases de implementación</span></div>
 </div>
 
 <section class="section" id="estrategia">
@@ -188,7 +230,7 @@ td{color:var(--muted)}td:first-child{color:var(--ink);font-weight:700}
  <div class="grid">
   <article class="card span6">
    <span class="tag">Marca propuesta</span>
-   <h3 style="font-size:32px;letter-spacing:.03em;color:var(--cyan)">RED SANMATEÍNA</h3>
+   <h3 style="font-size:32px;letter-spacing:.03em;color:var(--cyan-deep)">RED SANMATEÍNA</h3>
    <p style="font-size:19px;color:var(--gold);font-weight:700;letter-spacing:.14em">NUESTRA COMUNIDAD</p>
    <p>«Red» comunica conexión, colaboración y alcance global. «Sanmateína» aporta pertenencia, identidad y origen compartido. «Nuestra Comunidad» transforma el nombre en una invitación colectiva.</p>
   </article>
@@ -475,6 +517,34 @@ td{color:var(--muted)}td:first-child{color:var(--ink);font-weight:700}
       });
     });
   });
+})();
+</script>
+<script>
+(function(){
+  var body=document.body,root=document.documentElement,header=document.getElementById("topbar"),
+  btn=document.getElementById("menuBtn"),now=document.getElementById("now"),
+  links=[].slice.call(document.querySelectorAll("#mainNav a")),
+  secs=links.map(function(a){return document.querySelector(a.getAttribute("href"))});
+  function setMenu(o){body.classList.toggle("menu-open",o);btn.setAttribute("aria-expanded",String(o));btn.lastChild.textContent=o?"Cerrar":"Índice"}
+  btn.addEventListener("click",function(){setMenu(!body.classList.contains("menu-open"))});
+  document.getElementById("scrim").addEventListener("click",function(){setMenu(false)});
+  links.forEach(function(a){a.addEventListener("click",function(){setMenu(false)})});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"){setMenu(false);btn.focus()}});
+  var ticking=false;
+  function update(){
+    ticking=false;
+    root.style.setProperty("--hh",header.offsetHeight+"px");
+    var y=header.offsetHeight+innerHeight*.25,idx=-1;
+    secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=y)idx=i});
+    links.forEach(function(a,i){if(i===idx)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
+    now.textContent=idx<0?"RED SANMATEÍNA":links[idx].lastChild.textContent;
+    var max=root.scrollHeight-innerHeight;
+    root.style.setProperty("--p",max>0?Math.min(1,scrollY/max).toFixed(3):0);
+  }
+  function req(){if(!ticking){ticking=true;requestAnimationFrame(update)}}
+  addEventListener("scroll",req,{passive:true});
+  addEventListener("resize",function(){if(innerWidth>980)setMenu(false);req()});
+  update();
 })();
 </script>
 </body>
